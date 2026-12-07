@@ -1,0 +1,22 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+export type DeleteScriptInput = {
+  /**
+   * A unique identifier for the Realtime script to delete. You can use either the script ID or ARN
+   * value.
+   */
+  scriptId: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const deleteScriptInputSchema: Schema<DeleteScriptInput> = s.object<DeleteScriptInput>(
+  {
+    scriptId: s.string(),
+    _keysMap: {
+      scriptId: "ScriptId",
+    },
+  },
+  { additionalProperties: s.json() },
+);

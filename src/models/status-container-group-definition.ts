@@ -1,0 +1,23 @@
+import * as s from "../core/validation/index.js";
+import type { EnumSchema } from "../core/validation/schema.js";
+
+/**
+ * Current status of the container group definition resource. Values include: COPYING -- Amazon
+ * GameLift Servers is in the process of making copies of all container images that are defined in
+ * the group. While in this state, the resource can't be used to create a container fleet. READY --
+ * Amazon GameLift Servers has copied the registry images for all containers that are defined in the
+ * group. You can use a container group definition in this status to create a container fleet.
+ * FAILED -- Amazon GameLift Servers failed to create a valid container group definition resource.
+ * For more details on the caus
+ */
+export const StatusContainerGroupDefinition = {
+  Ready: "READY",
+  Copying: "COPYING",
+  Failed: "FAILED",
+} as const;
+export type StatusContainerGroupDefinition =
+  | (typeof StatusContainerGroupDefinition)[keyof typeof StatusContainerGroupDefinition]
+  | (string & {});
+
+export const statusContainerGroupDefinitionSchema: EnumSchema<StatusContainerGroupDefinition> =
+  s.enumOf<StatusContainerGroupDefinition>(StatusContainerGroupDefinition);

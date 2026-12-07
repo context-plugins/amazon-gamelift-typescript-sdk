@@ -1,0 +1,45 @@
+import * as s from "../core/validation/index.js";
+import type { EnumSchema } from "../core/validation/schema.js";
+
+export const Include = {
+  AuditControl: "AUDIT_CONTROL",
+  AuditWrite: "AUDIT_WRITE",
+  BlockSuspend: "BLOCK_SUSPEND",
+  Chown: "CHOWN",
+  DacOverride: "DAC_OVERRIDE",
+  DacReadSearch: "DAC_READ_SEARCH",
+  Fowner: "FOWNER",
+  Fsetid: "FSETID",
+  IpcLock: "IPC_LOCK",
+  IpcOwner: "IPC_OWNER",
+  Kill: "KILL",
+  Lease: "LEASE",
+  LinuxImmutable: "LINUX_IMMUTABLE",
+  MacAdmin: "MAC_ADMIN",
+  MacOverride: "MAC_OVERRIDE",
+  Mknod: "MKNOD",
+  NetAdmin: "NET_ADMIN",
+  NetBindService: "NET_BIND_SERVICE",
+  NetBroadcast: "NET_BROADCAST",
+  NetRaw: "NET_RAW",
+  Setfcap: "SETFCAP",
+  Setgid: "SETGID",
+  Setpcap: "SETPCAP",
+  Setuid: "SETUID",
+  SysAdmin: "SYS_ADMIN",
+  SysBoot: "SYS_BOOT",
+  SysChroot: "SYS_CHROOT",
+  SysModule: "SYS_MODULE",
+  SysNice: "SYS_NICE",
+  SysPacct: "SYS_PACCT",
+  SysPtrace: "SYS_PTRACE",
+  SysRawio: "SYS_RAWIO",
+  SysResource: "SYS_RESOURCE",
+  SysTime: "SYS_TIME",
+  SysTtyConfig: "SYS_TTY_CONFIG",
+  Syslog: "SYSLOG",
+  WakeAlarm: "WAKE_ALARM",
+} as const;
+export type Include = (typeof Include)[keyof typeof Include] | (string & {});
+
+export const includeSchema: EnumSchema<Include> = s.enumOf<Include>(Include);
